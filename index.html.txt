@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Smart Fitness Tools</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6fb;
+margin:0;
+text-align:center;
+}
+
+header{
+background:#111;
+color:white;
+padding:25px;
+font-size:28px;
+}
+
+.container{
+padding:20px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.tool{
+background:white;
+width:300px;
+margin:15px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#2ecc71;
+color:white;
+border-radius:6px;
+cursor:pointer;
+margin:5px;
+}
+
+button:hover{
+background:#27ae60;
+}
+
+input{
+padding:10px;
+width:80%;
+margin:6px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+footer{
+margin-top:40px;
+background:#111;
+color:white;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Smart Fitness Tools
+</header>
+
+<div class="container">
+
+
+<div class="tool">
+
+<h2>BMI Calculator</h2>
+
+<input id="weight" placeholder="Weight (kg)">
+<br>
+
+<input id="height" placeholder="Height (cm)">
+<br><br>
+
+<button onclick="calculateBMI()">Calculate</button>
+
+<p id="bmiResult"></p>
+
+</div>
+
+
+
+<div class="tool">
+
+<h2>Study Timer</h2>
+
+<p id="timer">25:00</p>
+
+<button onclick="startTimer()">Start</button>
+
+</div>
+
+
+
+<div class="tool">
+
+<h2>Random Workout</h2>
+
+<button onclick="generateWorkout()">Generate</button>
+
+<p id="workout"></p>
+
+</div>
+
+
+
+<div class="tool">
+
+<h2>Workout Plan Generator</h2>
+
+<button onclick="beginner()">Beginner</button>
+
+<button onclick="intermediate()">Intermediate</button>
+
+<button onclick="advanced()">Advanced</button>
+
+<p id="plan"></p>
+
+</div>
+
+
+</div>
+
+<footer>
+Free Fitness Tools Website
+</footer>
+
+
+<script>
+
+
+function calculateBMI(){
+
+let w = document.getElementById("weight").value
+let h = document.getElementById("height").value
+
+h = h / 100
+
+let bmi = w/(h*h)
+
+document.getElementById("bmiResult").innerText =
+"Your BMI: " + bmi.toFixed(2)
+
+}
+
+
+
+let time = 1500
+
+function startTimer(){
+
+let interval = setInterval(function(){
+
+time--
+
+let minutes = Math.floor(time/60)
+let seconds = time % 60
+
+document.getElementById("timer").innerText =
+minutes + ":" + (seconds<10?"0":"")+seconds
+
+if(time<=0){
+
+clearInterval(interval)
+
+alert("Session finished!")
+
+}
+
+},1000)
+
+}
+
+
+
+function generateWorkout(){
+
+const workouts=[
+
+"20 Push-ups",
+"15 Squats",
+"30 Second Plank",
+"10 Burpees",
+"20 Lunges",
+"30 Jumping Jacks",
+"15 Sit-ups",
+"20 Mountain Climbers"
+
+]
+
+let random = Math.floor(Math.random()*workouts.length)
+
+document.getElementById("workout").innerText =
+"Exercise: "+workouts[random]
+
+}
+
+
+
+function beginner(){
+
+document.getElementById("plan").innerHTML=
+
+"Beginner Plan<br><br>"+
+"10 Push-ups<br>"+
+"15 Squats<br>"+
+"20 Jumping Jacks<br>"+
+"20s Plank"
+
+}
+
+
+
+function intermediate(){
+
+document.getElementById("plan").innerHTML=
+
+"Intermediate Plan<br><br>"+
+"20 Push-ups<br>"+
+"25 Squats<br>"+
+"20 Lunges<br>"+
+"40s Plank<br>"+
+"15 Sit-ups"
+
+}
+
+
+
+function advanced(){
+
+document.getElementById("plan").innerHTML=
+
+"Advanced Plan<br><br>"+
+"30 Push-ups<br>"+
+"30 Squats<br>"+
+"20 Burpees<br>"+
+"60s Plank<br>"+
+"25 Mountain Climbers"
+
+}
+
+
+</script>
+
+</body>
+</html>
